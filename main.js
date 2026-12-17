@@ -80,18 +80,6 @@ function buildCloud() {
   return g;
 }
 
-const TURBO = /* glsl */ `
-vec3 turbo(float x){
-  const vec4 kR=vec4(0.13572138,4.61539260,-42.66032258,132.13108234);
-  const vec4 kG=vec4(0.09140261,2.19418839,4.84296658,-14.18503333);
-  const vec4 kB=vec4(0.10667330,12.64194608,-60.58204836,110.36276771);
-  const vec2 kR2=vec2(-152.94239396,59.28637943);
-  const vec2 kG2=vec2(4.27729857,2.82956604);
-  const vec2 kB2=vec2(-89.90310912,27.34824973);
-  x=clamp(x,0.,1.);
-  vec4 v4=vec4(1.,x,x*x,x*x*x); vec2 v2=v4.zw*v4.z;
-  return vec3(dot(v4,kR)+dot(v2,kR2),dot(v4,kG)+dot(v2,kG2),dot(v4,kB)+dot(v2,kB2));
-}`;
 
 /* ============================================================
    2. Scene, camera path, trajectory
@@ -104,18 +92,16 @@ try {
   document.documentElement.classList.add("no-webgl");
 }
 
-const hudX = document.getElementById("hud-x"), hudY = document.getElementById("hud-y"), hudZ = document.getElementById("hud-z"), hudP = document.getElementById("hud-pts");
 
 if (renderer) {
   const dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75);
   renderer.setPixelRatio(dpr);
-  renderer.setClearColor(0x30123b, 1);
+  renderer.setClearColor(0x0c0d10, 1);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(small ? 70 : 58, 1, 0.1, 900);
 
   const geo = buildCloud();
-  hudP.textContent = `${(geo.attributes.position.count / 1000).toFixed(0)}k points`;
 
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -138,19 +124,18 @@ if (renderer) {
         vec4 mv = modelViewMatrix * vec4(p, 1.);
         vDepth = -mv.z; vT = t;
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = clamp(uSize * uPR * (0.8 + aRand*0.6) * 34.0 / max(vDepth, 0.5), 1.4 * uPR, 6.5 * uPR);
+        gl_PointSize = clamp(uSize * uPR * (0.8 + aRand*0.6) * 26.0 / max(vDepth, 0.5), 1.2 * uPR, 4.2 * uPR);
       }`,
     fragmentShader: /* glsl */ `
-      ${TURBO}
       uniform float uNear, uFar, uFade;
       varying float vDepth; varying float vT;
       void main(){
         vec2 c = gl_PointCoord - .5;
         float m = smoothstep(.5, .2, length(c));
         float x = 1. - smoothstep(uNear, uFar, vDepth);
-        vec3 col = turbo(.14 + x*.82) * 1.15;
+        vec3 col = mix(vec3(.30,.36,.50), vec3(.96,.97,1.), pow(x, 1.4));
         float fade = 1. - smoothstep(uFar*.7, uFade, vDepth);
-        float a = m * fade * mix(.45, 1., vT);
+        float a = m * fade * mix(.35, 1., vT);
         gl_FragColor = vec4(col * a, a);
       }`,
   });
@@ -169,7 +154,7 @@ if (renderer) {
   // the trajectory, drawn behind the camera as it flies
   const trajGeo = new THREE.BufferGeometry().setFromPoints(pathPts.map((p) => new THREE.Vector3(p.x, p.y - 1.6, p.z)));
   trajGeo.setDrawRange(0, 0);
-  const traj = new THREE.Line(trajGeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+  const traj = new THREE.Line(trajGeo, new THREE.LineBasicMaterial({ color: 0x8fb3ff, transparent: true, opacity: 0.9 }));
   traj.frustumCulled = false;
   scene.add(traj);
 
@@ -239,9 +224,6 @@ if (renderer) {
     trajGeo.setDrawRange(0, Math.max(0, Math.floor(u * SAMPLES)));
 
     if (!covered) renderer.render(scene, camera);
-    hudX.textContent = `x ${camera.position.x.toFixed(1)}`;
-    hudY.textContent = `y ${camera.position.y.toFixed(1)}`;
-    hudZ.textContent = `z ${camera.position.z.toFixed(1)}`;
   }
   requestAnimationFrame(frame);
 }
@@ -289,11 +271,11 @@ if (renderer) {
         const enter = clamp01(top / vh);                       // 1 below the fold → 0 when pinned
         const next = panels[i + 1];
         const leave = next ? clamp01(1 - next.getBoundingClientRect().top / vh) : 0;
-        const rx = enter * 26 - leave * 9;
-        const sc = 1 - leave * 0.1 - enter * 0.06;
-        const ty = enter * 6;
+        const rx = enter * 14 - leave * 4;
+        const sc = 1 - leave * 0.06 - enter * 0.04;
+        const ty = enter * 4;
         inners[i].style.transform = `translateY(${ty}vh) rotateX(${rx}deg) scale(${sc})`;
-        inners[i].style.filter = leave > 0 ? `brightness(${1 - leave * 0.45})` : "";
+        inners[i].style.filter = leave > 0 ? `brightness(${1 - leave * 0.6})` : "";
       });
     };
     addEventListener("scroll", update, { passive: true });
@@ -311,6 +293,7 @@ if (renderer) {
   let s2 = 5;
   const r2 = () => ((s2 = (s2 * 16807) % 2147483647) - 1) / 2147483646;
 
+  const ACC = "#8fb3ff";
   const motifs = {
     // history, then a forecast with a widening band
     forecast(svg, w, h, ink) {
@@ -323,10 +306,10 @@ if (renderer) {
       const fc = ys.slice(split).map((y, i) => `${i ? "L" : "M"}${X(i + split)},${y}`).join("");
       const up = ys.slice(split).map((y, i) => `${X(i + split)},${y - i * h * 0.009}`);
       const dn = ys.slice(split).map((y, i) => `${X(i + split)},${y + i * h * 0.009}`).reverse();
-      svg.append(el("polygon", { points: up.concat(dn).join(" "), fill: ink, opacity: 0.18 }));
-      svg.append(el("line", { x1: X(split), x2: X(split), y1: h * 0.15, y2: h * 0.88, stroke: ink, "stroke-width": 1.5, "stroke-dasharray": "4 6", opacity: 0.6 }));
-      svg.append(el("path", { d: hist, fill: "none", stroke: ink, "stroke-width": 3.5, "stroke-linejoin": "round" }));
-      svg.append(el("path", { d: fc, fill: "none", stroke: ink, "stroke-width": 3.5, "stroke-dasharray": "2 9", "stroke-linecap": "round" }));
+      svg.append(el("polygon", { points: up.concat(dn).join(" "), fill: ACC, opacity: 0.12 }));
+      svg.append(el("line", { x1: X(split), x2: X(split), y1: h * 0.15, y2: h * 0.88, stroke: ink, "stroke-width": 1, "stroke-dasharray": "3 6", opacity: 0.35 }));
+      svg.append(el("path", { d: hist, fill: "none", stroke: ink, "stroke-width": 1.5, "stroke-linejoin": "round", opacity: 0.75 }));
+      svg.append(el("path", { d: fc, fill: "none", stroke: ACC, "stroke-width": 1.75, "stroke-dasharray": "1 6", "stroke-linecap": "round" }));
     },
     // streamlines through a swirling field
     wind(svg, w, h, ink) {
@@ -336,7 +319,7 @@ if (renderer) {
         let x = r2() * w * 0.4 - w * 0.1, y = r2() * h;
         let d = `M${x.toFixed(1)},${y.toFixed(1)}`;
         for (let s = 0; s < 70; s++) { const a = field(x, y) * 0.6; x += Math.cos(a) * 9; y += Math.sin(a) * 9; d += `L${x.toFixed(1)},${y.toFixed(1)}`; }
-        svg.append(el("path", { d, fill: "none", stroke: ink, "stroke-width": 1.2 + r2() * 1.8, opacity: 0.35 + r2() * 0.55, "stroke-linecap": "round" }));
+        svg.append(el("path", { d, fill: "none", stroke: ink, "stroke-width": 0.6 + r2() * 0.9, opacity: 0.12 + r2() * 0.4, "stroke-linecap": "round" }));
       }
     },
     // a stack of feature maps
@@ -349,7 +332,8 @@ if (renderer) {
         const g = el("g", { transform: `translate(${ox},${oy}) skewY(-12)` });
         for (let i = 0; i < cells; i++) for (let j = 0; j < cells; j++) {
           const v = Math.abs(Math.sin(i * 0.9 + l) * Math.cos(j * 0.7 - l)) * 0.85 + r2() * 0.15;
-          g.append(el("rect", { x: i * cs + 1, y: j * cs + 1, width: cs - 2, height: cs - 2, fill: ink, opacity: (0.08 + v * 0.8).toFixed(2), rx: 2 }));
+          const hot = l === layers - 1 && v > 0.8;
+          g.append(el("rect", { x: i * cs + 1.5, y: j * cs + 1.5, width: cs - 3, height: cs - 3, fill: hot ? ACC : ink, opacity: hot ? 0.9 : (0.04 + v * 0.32).toFixed(2), rx: 1.5 }));
         }
         svg.append(g);
       }
@@ -358,11 +342,12 @@ if (renderer) {
     flow(svg, w, h, ink) {
       const steps = ["Find openings", "Tailor résumé", "Apply", "Notify on Telegram", "Verify acknowledgement"];
       const x = w * 0.16, gap = (h * 0.7) / (steps.length - 1), y0 = h * 0.15;
-      svg.append(el("line", { x1: x, x2: x, y1: y0, y2: y0 + gap * (steps.length - 1), stroke: ink, "stroke-width": 3 }));
+      svg.append(el("line", { x1: x, x2: x, y1: y0, y2: y0 + gap * (steps.length - 1), stroke: ink, "stroke-width": 1, opacity: 0.35 }));
       steps.forEach((s, i) => {
         const y = y0 + i * gap;
-        svg.append(el("circle", { cx: x, cy: y, r: 13, fill: i === steps.length - 1 ? "none" : ink, stroke: ink, "stroke-width": 3 }));
-        const t = el("text", { x: x + 30, y: y + 8, fill: ink, "font-family": "Big Shoulders, sans-serif", "font-weight": 800, "font-size": Math.max(22, Math.min(40, w * 0.06)) });
+        const last = i === steps.length - 1;
+        svg.append(el("circle", { cx: x, cy: y, r: 5, fill: last ? "#14161b" : ink, stroke: last ? ACC : ink, "stroke-width": 1.5 }));
+        const t = el("text", { x: x + 24, y: y + 6, fill: last ? ACC : ink, "font-family": "Hanken Grotesk, sans-serif", "font-weight": 500, "letter-spacing": "-0.02em", "font-size": Math.max(17, Math.min(26, w * 0.04)) });
         t.textContent = s;
         svg.append(t);
       });
@@ -373,15 +358,15 @@ if (renderer) {
       const n = 14, pad = w * 0.1, bw = (w - pad * 2) / n;
       for (let i = 0; i < n; i++) {
         const v = 0.25 + 0.55 * Math.abs(Math.sin(i * 0.55)) + r2() * 0.2;
-        svg.append(el("rect", { x: pad + i * bw + bw * 0.15, y: h * 0.85 - v * h * 0.62, width: bw * 0.7, height: v * h * 0.62, fill: ink, opacity: i === n - 1 ? 1 : 0.55, rx: 3 }));
+        svg.append(el("rect", { x: pad + i * bw + bw * 0.15, y: h * 0.85 - v * h * 0.62, width: bw * 0.7, height: v * h * 0.62, fill: i === n - 1 ? ACC : ink, opacity: i === n - 1 ? 0.9 : 0.16, rx: 1.5 }));
       }
-      svg.append(el("line", { x1: pad, x2: w - pad, y1: h * 0.85, y2: h * 0.85, stroke: ink, "stroke-width": 2 }));
+      svg.append(el("line", { x1: pad, x2: w - pad, y1: h * 0.85, y2: h * 0.85, stroke: ink, "stroke-width": 1, opacity: 0.35 }));
     },
   };
 
   const draws = [...document.querySelectorAll(".proj")].map((p) => {
     const svg = p.querySelector(".motif");
-    const ink = getComputedStyle(p).getPropertyValue("--ink").trim() || "#fff";
+    const ink = "#ecedf2";
     const draw = () => {
       const w = svg.clientWidth, h = svg.clientHeight;
       if (!w || !h) return;
@@ -394,4 +379,14 @@ if (renderer) {
     return draw;
   });
   document.fonts?.ready.then(() => draws.forEach((d) => d()));
+}
+
+/* ============================================================
+   6. Top bar gains a frosted background once you leave the hero
+   ============================================================ */
+{
+  const bar = document.querySelector(".bar");
+  const onScroll = () => bar.style.setProperty("--barbg", scrollY > innerHeight * 0.6 ? "1" : "0");
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
