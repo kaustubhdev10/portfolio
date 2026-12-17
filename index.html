@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaustubh Dev | Software &amp; ML Engineer, Bengaluru</title>
+<meta name="description" content="Kaustubh Dev, software and ML engineer in Bengaluru. ML pipelines served as APIs, computer vision on edge hardware, forecasting and data platforms.">
+<meta name="author" content="Kaustubh Dev">
+<meta property="og:title" content="Kaustubh Dev | Software &amp; ML Engineer">
+<meta property="og:description" content="ML pipelines, FastAPI services, edge AI and computer vision. Based in Bengaluru.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#30123b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas id="map" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="#top">Kaustubh Dev</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a class="cv" href="Kaustubh-Dev-Resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<p class="hud" aria-hidden="true"><span id="hud-x">x 0.0</span><span id="hud-y">y 0.0</span><span id="hud-z">z 0.0</span><span id="hud-pts"></span></p>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <p class="kicker">Software &amp; ML engineer, Bengaluru</p>
+      <h1>Kaustubh<br>Dev</h1>
+      <p class="lede">I build machine-learning systems that leave the notebook: models served as APIs, vision running on edge hardware, and forecasting platforms that turn data into decisions.</p>
+      <p class="scrollcue">Scroll to fly through the map</p>
+    </div>
+  </section>
+
+  <!-- Statement, revealed word by word -->
+  <section class="statement" aria-label="About">
+    <div class="statement-in">
+      <p id="statement">B.Tech in Computer Science, AI &amp; ML, from REVA University, class of 2026. Three internships in, I’ve shipped FastAPI model services at Genpact, flown vision-based navigation on NVIDIA edge hardware at L&amp;T, and now run engineering delivery for clients at Sirpi.io. Next: a software, ML or data role where models meet production.</p>
+    </div>
+  </section>
+
+  <!-- Experience as waypoints -->
+  <section class="work" id="work" aria-labelledby="work-h">
+    <h2 id="work-h" class="sr">Experience</h2>
+
+    <article class="wp" style="--c:#4686fb">
+      <p class="wp-when">2025</p>
+      <h3>Software Engineering Intern</h3>
+      <p class="wp-org">Genpact <span>Sept – Nov 2025</span></p>
+      <ul>
+        <li>Built end-to-end ML pipelines (preprocessing, training, evaluation) and served them as real-time REST APIs with FastAPI.</li>
+        <li>Scripted away manual demand tracking and reporting, cutting repetitive effort and improving turnaround and accuracy.</li>
+      </ul>
+    </article>
+
+    <article class="wp" style="--c:#1ae4b6">
+      <p class="wp-when">2026</p>
+      <h3>AI/ML Intern</h3>
+      <p class="wp-org">L&amp;T Technology Services <span>Mar – Sept 2026</span></p>
+      <ul>
+        <li>Developed and evaluated vision-based navigation for defence and surveillance drones in GPS-denied environments, using Visual SLAM, computer vision and sensor fusion.</li>
+        <li>Deployed and tested workloads on NVIDIA edge AI platforms; analysed real-time outputs to find failure points and improve reliability.</li>
+      </ul>
+      <p class="wp-note">The map you’re flying through is a nod to this work: a point cloud coloured by depth, red when close, blue when far.</p>
+    </article>
+
+    <article class="wp" style="--c:#fb8022">
+      <p class="wp-when">Now</p>
+      <h3>Technical Project Coordinator Intern</h3>
+      <p class="wp-org">Sirpi.io, Bengaluru <span>Sept 2026 – present</span></p>
+      <ul>
+        <li>The link between engineering teams and clients: technical progress and issues turned into clear written and verbal updates.</li>
+        <li>Track tasks, defects and deliverables in Zoho Sprints, and chase blockers until they’re resolved.</li>
+        <li>Own project documentation, trackers and progress reports against sprint milestones.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- Projects: sticky stack -->
+  <section class="projects" id="projects" aria-labelledby="proj-h">
+    <div class="proj-title">
+      <h2 id="proj-h">Projects</h2>
+      <p>Five things I’ve built, from forecasting platforms to an agent that applies to jobs for me.</p>
+    </div>
+
+    <article class="proj" style="--bg:#4686fb;--ink:#ffffff" data-motif="forecast">
+      <div class="proj-in">
+        <div class="proj-text">
+          <p class="proj-stack">Python, FastAPI, React</p>
+          <h3>PriceFlex</h3>
+          <p class="proj-sub">Pricing intelligence platform</p>
+          <p>ETL and demand forecasting on synthetic retail data: 40+ engineered features, LightGBM, XGBoost and Prophet, cross-validated and tuned. K-means customer segments and Apriori bundle mining, served through FastAPI to React dashboards for pricing simulation.</p>
+        </div>
+        <svg class="motif" aria-hidden="true"></svg>
+      </div>
+    </article>
+
+    <article class="proj" style="--bg:#1bd0d5;--ink:#30123b" data-motif="wind">
+      <div class="proj-in">
+        <div class="proj-text">
+          <p class="proj-stack">TensorFlow, CNN-LSTM</p>
+          <h3>Weather, sooner</h3>
+          <p class="proj-sub">Enhanced numerical weather prediction</p>
+          <p>A hybrid CNN-LSTM for short-term forecasting from multi-variable meteorological data, with sequencing, normalisation and missing-value handling. Trained with early stopping, dropout and LR scheduling, it beat ARIMA and regression baselines on RMSE, MAE and R².</p>
+        </div>
+        <svg class="motif" aria-hidden="true"></svg>
+      </div>
+    </article>
+
+    <article class="proj" style="--bg:#a4fc3c;--ink:#30123b" data-motif="grid">
+      <div class="proj-in">
+        <div class="proj-text">
+          <p class="proj-stack">TensorFlow, Docker</p>
+          <h3>Skin Disease Detector</h3>
+          <p class="proj-sub">Image classification on any machine</p>
+          <p>MobileNetV2 transfer learning, improved with augmentation, class weighting, early stopping and LR scheduling. Shipped as multi-architecture Docker images (ARM and AMD) so it runs the same on a laptop, a server or a board.</p>
+        </div>
+        <svg class="motif" aria-hidden="true"></svg>
+      </div>
+    </article>
+
+    <article class="proj" style="--bg:#faba39;--ink:#30123b" data-motif="flow">
+      <div class="proj-in">
+        <div class="proj-text">
+          <p class="proj-stack">Python, Gemini API, Telegram</p>
+          <h3>kosply</h3>
+          <p class="proj-sub">A job application agent, in progress</p>
+          <p>Finds openings on company career pages, tailors my résumé to each one, applies, pings me on Telegram, then checks that the company’s acknowledgement email arrived. <a href="https://github.com/kaustubhdev10/kosply">Source on GitHub</a></p>
+        </div>
+        <svg class="motif" aria-hidden="true"></svg>
+      </div>
+    </article>
+
+    <article class="proj" style="--bg:#e4460a;--ink:#ffffff" data-motif="bars">
+      <div class="proj-in">
+        <div class="proj-text">
+          <p class="proj-stack">Python, Excel</p>
+          <h3>Demand Tracker</h3>
+          <p class="proj-sub">Automation for a manual workflow</p>
+          <p>An Excel-based demand tracker automated end to end: collection, cleaning, validation and reporting. Less manual work, more consistent numbers, and faster trend tracking and HR status updates.</p>
+        </div>
+        <svg class="motif" aria-hidden="true"></svg>
+      </div>
+    </article>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills" id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">What I work with</h2>
+    <div class="skill-grid">
+      <div style="--c:#e4460a"><h3>Languages</h3><p>Python, Java, JavaScript, SQL</p></div>
+      <div style="--c:#fb8022"><h3>AI / ML</h3><p>TensorFlow, Scikit-Learn, deep learning, NLP, computer vision, CNN-LSTM, feature engineering, model evaluation</p></div>
+      <div style="--c:#faba39"><h3>Backend</h3><p>FastAPI, Flask, REST APIs, Swagger/OpenAPI, Postman</p></div>
+      <div style="--c:#a4fc3c"><h3>Data</h3><p>MySQL, MongoDB, ETL, LightGBM, XGBoost, Prophet</p></div>
+      <div style="--c:#1ae4b6"><h3>Edge &amp; containers</h3><p>Docker multi-arch images, NVIDIA edge AI platforms, Linux</p></div>
+      <div style="--c:#4686fb"><h3>Ways of working</h3><p>Git and GitHub, Jira, Zoho Sprints, documentation, client updates</p></div>
+    </div>
+  </section>
+
+  <!-- Education & certifications -->
+  <section class="edu" aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-main">
+        <p class="big">B.Tech, CSE (AI &amp; ML)</p>
+        <p>REVA University, Bengaluru, 2022 – 2026. CGPA 7.7/10.</p>
+        <p class="dim">Coursework in computer networks, operating systems, DBMS, and data structures &amp; algorithms. Class 12 (Karnataka State Board) 92.5%, Class 10 (ICSE) 90.83%.</p>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul class="certs">
+          <li>Introduction to Cybersecurity, Cisco Networking Academy, 2025</li>
+          <li>Advanced Reinforcement Learning, Infosys, 2025</li>
+          <li>Reinforcement Learning Essentials, Infosys, 2025</li>
+          <li>MongoDB, Infosys, 2024</li>
+          <li>Advanced DSA in Java, Infosys, 2024</li>
+          <li>DSA in Python, Infosys, 2024</li>
+          <li>Working with Graph Algorithms, Infosys, 2024</li>
+        </ul>
+      </div>
+    </div>
+    <p class="off">Off the clock I play football for my college and in KSFA tournaments, host events for 200+ people, and publish synthetic datasets on Kaggle. English, Hindi and Bengali fluently, Kannada conversationally.</p>
+  </section>
+
+  <!-- Contact: the camera rises to show the whole route -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-in">
+      <p class="kicker">Loop closed</p>
+      <h2 id="contact-h">Let’s build something.</h2>
+      <p><a class="mail" href="mailto:kaustubhdev10@gmail.com">kaustubhdev10@gmail.com</a></p>
+      <p class="links">
+        <a href="https://linkedin.com/in/kaustubhdev">LinkedIn</a>
+        <a href="https://github.com/kaustubhdev10">GitHub</a>
+        <a href="Kaustubh-Dev-Resume.pdf">Résumé (PDF)</a>
+      </p>
+      <p class="colophon">The thin white line through the map is the route you just flew. Built with three.js, Big Shoulders and Hanken Grotesk.</p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
